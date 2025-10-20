@@ -1,0 +1,124 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="47E3F4B4-D8FA-C7DF-691A-59C48B309C7F" name="book_Author">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:48:37 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_Book_Author" id="2DDD5725-2D13-2605-9977-D501E53E83D7">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:49:13 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_Book" id="63EF4D25-307A-C67B-B312-A76FA05D5518">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:50:00 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_Author" id="E8F06323-6910-B827-E8D9-2990BC93A940">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:50:45 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Role_Author" id="1006F7E9-CEEF-CA52-B78D-553D7B8CA712">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:51:14 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Contribution_Percentage" id="C7AB9DF4-9872-FE21-689F-06F4B7FE9BF4">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:51:41 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_book1" id="0FA4F370-CAAA-9AB7-4674-3DB535316768">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:01:11 UTC</createdTime>
+<generatorID>C079993E-9A66-107C-436B-26620DC80B9D</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<referedAttribute>12F6C024-BF5D-4BCD-E784-148461233965</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_author1" id="FFC9D173-D5E6-B00A-57D7-E4A1F383951B">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:02:39 UTC</createdTime>
+<generatorID>812C9C28-E2A8-B6F8-CC6A-490B35552A61</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<referedAttribute>EB8F412C-5557-EB77-0959-F32A815814AB</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="0BE55FF2-84C7-5ED4-F780-6B33F49008BE" name="book_Author PK">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 04:49:52 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>2DDD5725-2D13-2605-9977-D501E53E83D7</attributeRef>
+<attributeRef>0FA4F370-CAAA-9AB7-4674-3DB535316768</attributeRef>
+<attributeRef>FFC9D173-D5E6-B00A-57D7-E4A1F383951B</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

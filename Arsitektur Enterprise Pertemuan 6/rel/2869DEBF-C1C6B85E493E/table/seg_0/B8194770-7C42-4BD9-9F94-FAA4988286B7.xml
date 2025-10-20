@@ -1,0 +1,75 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B8194770-7C42-4BD9-9F94-FAA4988286B7" name="Book">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>AF1E1F2C-9DE6-32FE-24E4-2039F4B80DCA</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_book" id="1CA1596D-C46A-BF7D-E79E-C05DD95E37C9">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>12F6C024-BF5D-4BCD-E784-148461233965</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Title" id="C351CD71-896E-6AD2-6C3F-2BB65C8F39C6">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>EA5D10DA-CB68-5256-40A7-0F47B78DE635</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Publisher_id_publisher" id="9CA9579A-F921-C91D-07C5-63770EB974B3">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>53A06A49-A7B5-C973-4C9E-1050832CA5BB</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="BAAEEA26-CFF4-8BA2-7E03-764E35C09AE2" referredColumn="3B9B85FA-71C9-0F21-8ED7-7021C175A9B4"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BD5779E6-BEF0-3955-9F8D-A40696C84832" name="Book_PK">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>517E8AA3-42D1-FD5C-7107-D7659FB800D3</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1CA1596D-C46A-BF7D-E79E-C05DD95E37C9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0C8740A3-E397-BFC2-B798-EF556DFCE2C2" name="Book_Publisher_FK">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>FD41BF87-DE9A-55B8-6FA6-71D5418F4459</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9CA9579A-F921-C91D-07C5-63770EB974B3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

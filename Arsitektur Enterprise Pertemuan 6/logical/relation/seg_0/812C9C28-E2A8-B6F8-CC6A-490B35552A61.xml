@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="member of" directorySegmentName="seg_0" id="812C9C28-E2A8-B6F8-CC6A-490B35552A61">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:02:39 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<engineerTo>
+<item key="2869DEBF-E831-195A-FE5B-C1C6B85E493E" value="true"/>
+</engineerTo>
+<sourcePk>B58C9634-F9EA-9979-103C-697DA12FE516</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>E39D043B-C57D-12C3-50BC-FBB674B93CCB</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>47E3F4B4-D8FA-C7DF-691A-59C48B309C7F</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

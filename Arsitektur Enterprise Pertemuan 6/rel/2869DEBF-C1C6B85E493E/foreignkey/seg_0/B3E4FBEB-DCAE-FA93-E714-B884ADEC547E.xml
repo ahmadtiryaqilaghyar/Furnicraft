@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="B3E4FBEB-DCAE-FA93-E714-B884ADEC547E" containerWithKeyObject="F61BB335-93C8-1AB8-A072-1335BFDAB93A" localFKIndex="3A9F052B-F700-713D-2603-6A9EEAB465EA" name="book_transaction_Member_FK">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 05:07:07 UTC</createdTime>
+<generatorID>645F6E87-A807-21A4-4300-ABF300552305</generatorID>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<referredTableLongName>Member</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>55E98ED5-DFD7-4C2C-C95F-14969FCE85FF</referredTableID>
+<keyObject>4F3A8978-646A-13C4-9FA6-15DB1FB04886</keyObject>
+<referredKeyID>4F3A8978-646A-13C4-9FA6-15DB1FB04886</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_member</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

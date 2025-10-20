@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="BCD505D0-EB63-7F45-C02C-2086954A1952" mainViewID="D713CFC1-3B3E-4E4A-22E3-7D75C5DB6177">
+<createdBy>Lenovo</createdBy>
+<createdTime>2025-10-20 03:41:01 UTC</createdTime>
+<ownerDesignName>Arsitektur Enterprise Pertemuan 6</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>
