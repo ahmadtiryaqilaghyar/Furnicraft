@@ -1,0 +1,6 @@
+.git
+.gitignore
+nbproject/private/
+build/
+dist/
+*.md
