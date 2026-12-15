@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <!-- Konfigurasi untuk inputbarang.jsp -->
+    <servlet>
+        <servlet-name>InputBarang</servlet-name>
+        <jsp-file>/inputbarang.jsp</jsp-file>
+        <multipart-config>
+            <location>/tmp</location>
+            <max-file-size>10485760</max-file-size>
+            <max-request-size>20971520</max-request-size>
+            <file-size-threshold>1048576</file-size-threshold>
+        </multipart-config>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>InputBarang</servlet-name>
+        <url-pattern>/inputbarang.jsp</url-pattern>
+    </servlet-mapping>
+
+    <!-- Konfigurasi untuk editbarang.jsp -->
+    <servlet>
+        <servlet-name>EditBarang</servlet-name>
+        <jsp-file>/editbarang.jsp</jsp-file>
+        <multipart-config>
+            <location>/tmp</location>
+            <max-file-size>10485760</max-file-size>
+            <max-request-size>20971520</max-request-size>
+            <file-size-threshold>1048576</file-size-threshold>
+        </multipart-config>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>EditBarang</servlet-name>
+        <url-pattern>/editbarang.jsp</url-pattern>
+    </servlet-mapping>
+
+</web-app>

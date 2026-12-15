@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Data Mahasiswa</title>
+</head>
+<body>
+    <h2>Form Input Data Mahasiswa</h2>
+    <form action="main.jsp" method="POST">
+        <label for="nim">NIM:</label>
+        <input type="text" id="nim" name="nim" required><br><br>
+
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" name="nama" required><br><br>
+
+        <label>Jenis Kelamin:</label>
+        <input type="radio" id="laki" name="jenis_kelamin" value="Laki-Laki" required>
+        <label for="laki">Laki-Laki</label>
+        <input type="radio" id="perempuan" name="jenis_kelamin" value="Perempuan" required>
+        <label for="perempuan">Perempuan</label>
+        <br><br>
+
+        <label for="tanggal">Tanggal Lahir:</label>
+        <select id="tanggal" name="tanggal"></select>
+
+        <select name="bulan">
+            <option value="Januari">Januari</option>
+            <option value="Februari">Februari</option>
+            <option value="Maret">Maret</option>
+            <option value="April">April</option>
+            <option value="Mei">Mei</option>
+            <option value="Juni">Juni</option>
+            <option value="Juli">Juli</option>
+            <option value="Agustus">Agustus</option>
+            <option value="September">September</option>
+            <option value="Oktober">Oktober</option>
+            <option value="November">November</option>
+            <option value="Desember">Desember</option>
+        </select>
+
+        <select id="tahun" name="tahun"></select>
+        <br><br>
+
+        <label for="tempat_lahir">Tempat Lahir:</label>
+        <input type="text" id="tempat_lahir" name="tempat_lahir" required><br><br>
+
+        <label for="jurusan">Jurusan:</label>
+        <select id="jurusan" name="jurusan">
+            <option value="Teknik Informatika">Teknik Informatika</option>
+            <option value="Sistem Informasi">Sistem Informasi</option>
+            <option value="Teknik Elektro">Teknik Elektro</option>
+            <option value="Teknik Mesin">Teknik Mesin</option>
+        </select>
+        <br><br>
+
+        <label for="tahun_masuk">Tahun Masuk:</label>
+        <select id="tahun_masuk" name="tahun_masuk"></select>
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+        // Isi dropdown Tanggal Lahir (1-31)
+        let tanggalSelect = document.getElementById("tanggal");
+        for (let i = 1; i <= 31; i++) {
+            let option = document.createElement("option");
+            option.value = i;
+            option.textContent = i;
+            tanggalSelect.appendChild(option);
+        }
+
+        // Isi dropdown Tahun Lahir (1980-2025)
+        let tahunSelect = document.getElementById("tahun");
+        for (let i = 1980; i <= 2025; i++) {
+            let option = document.createElement("option");
+            option.value = i;
+            option.textContent = i;
+            tahunSelect.appendChild(option);
+        }
+
+        // Isi dropdown Tahun Masuk (2000-2025)
+        let tahunMasukSelect = document.getElementById("tahun_masuk");
+        for (let i = 2000; i <= 2025; i++) {
+            let option = document.createElement("option");
+            option.value = i;
+            option.textContent = i;
+            tahunMasukSelect.appendChild(option);
+        }
+    </script>
+</body>
+</html>

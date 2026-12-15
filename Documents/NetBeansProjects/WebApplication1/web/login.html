@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - SALTY</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #a0d2eb, #d0bfff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            margin-bottom: 15px;
+            height: 45px;
+            font-size: 1em;
+        }
+
+        .btn-login {
+            background-color: #007bff;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-login:hover {
+            background-color: #0056b3;
+        }
+
+        .register-link {
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .register-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>Login to Your Account</h2>
+        <form action="dashboard.jsp" method="post">
+            <input type="email" name="email" placeholder="Email" class="form-control" required>
+            <input type="password" name="password" placeholder="Password" class="formregis" required>
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+        <div class="register-link">
+            Belum punya akun? <a href="T1.html">Daftar di sini</a>
+        </div>
+    </div>
+
+</body>
+</html>
+

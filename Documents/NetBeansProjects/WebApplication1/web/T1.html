@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MailChimp Subscription Form</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('https://torch.id/cdn/shop/articles/Artikel_157_-_Preview.webp?v=1710759080') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            padding: 150px 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            font-size: 36px;
+        }
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        input[type="text"], input[type="email"] {
+            padding: 12px;
+            width: 300px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        .subscribe-button {
+            background-color: orange;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MailChimp Subscription Form</h1>
+        <p>We have been working very hard to create the new version of our course. It comes with a lot of new features. Subscribe now!</p>
+        <form action="regis.jsp" method="post">
+            <input type="text" name="Name" placeholder="Name" required><br>
+            <input type="email" name="Email" placeholder="Email" required><br>
+            <input type="password" name="password" placeholder="password" required><br>
+            <button type="submit" class="subscribe-button">Login</button>
+        </form>
+    </div>
+</body>
+</html>
