@@ -31,7 +31,8 @@
     String nama = "";
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
-        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+        Connection conn = DriverManager.getConnection(
+    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
         PreparedStatement pst = conn.prepareStatement("SELECT nama FROM users WHERE email = ?");
         pst.setString(1, email);
         ResultSet rs = pst.executeQuery();
