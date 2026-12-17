@@ -31,7 +31,8 @@
     String nama = "";
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
-        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+        Connection conn = DriverManager.getConnection(
+    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
         PreparedStatement pst = conn.prepareStatement("SELECT nama FROM users WHERE email = ?");
         pst.setString(1, email);
         ResultSet rs = pst.executeQuery();
@@ -51,7 +52,8 @@
     if (deleteEmail != null && "POST".equalsIgnoreCase(request.getMethod())) {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+            Connection conn = DriverManager.getConnection(
+    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
             PreparedStatement pst = conn.prepareStatement("DELETE FROM users WHERE email = ?");
             pst.setString(1, deleteEmail);
             pst.executeUpdate();
@@ -73,7 +75,8 @@
         if (oldEmail != null && updateNama != null && updateEmail != null && updatePass != null) {
             try {
                 Class.forName("com.mysql.cj.jdbc.Driver");
-                Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+                Connection conn = DriverManager.getConnection(
+    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
                 PreparedStatement pst = conn.prepareStatement("UPDATE users SET nama=?, email=?, password=? WHERE email=?");
                 pst.setString(1, updateNama);
                 pst.setString(2, updateEmail);
@@ -519,7 +522,8 @@
                 <%
                     try {
                         Class.forName("com.mysql.cj.jdbc.Driver");
-                        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+                        Connection conn = DriverManager.getConnection(
+    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
                         Statement stmt = conn.createStatement();
                         ResultSet rs = stmt.executeQuery("SELECT * FROM users");
                         int no = 1;
