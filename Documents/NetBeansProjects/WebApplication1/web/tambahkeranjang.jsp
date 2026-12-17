@@ -7,31 +7,33 @@
         return;
     }
 
-    int id_barang = Integer.parseInt(request.getParameter("id_barang"));
-    int jumlah = Integer.parseInt(request.getParameter("jumlah"));
-
     try {
-        Class.forName("com.mysql.jdbc.Driver");
-        Connection conn = DriverManager.getConnection(
-    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
+        int id_barang = Integer.parseInt(request.getParameter("id_barang"));
+        int jumlah = Integer.parseInt(request.getParameter("jumlah"));
 
-        // Cek apakah barang sudah ada di keranjang user
-        PreparedStatement ps = conn.prepareStatement("SELECT * FROM keranjang WHERE email = ? AND id_barang = ?");
+        String url  = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String pass = System.getenv("DB_PASS");
+        if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+        if (user == null) user = "root";
+        if (pass == null) pass = "";
+
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        Connection conn = DriverManager.getConnection(url, user, pass);
+
+        PreparedStatement ps = conn.prepareStatement("SELECT jumlah FROM keranjang WHERE email = ? AND id_barang = ?");
         ps.setString(1, email);
         ps.setInt(2, id_barang);
         ResultSet rs = ps.executeQuery();
 
         if (rs.next()) {
-            // Jika sudah ada, update jumlah
-            int jumlahLama = rs.getInt("jumlah");
             PreparedStatement update = conn.prepareStatement("UPDATE keranjang SET jumlah = ? WHERE email = ? AND id_barang = ?");
-            update.setInt(1, jumlahLama + jumlah);
+            update.setInt(1, rs.getInt("jumlah") + jumlah);
             update.setString(2, email);
             update.setInt(3, id_barang);
             update.executeUpdate();
             update.close();
         } else {
-            // Jika belum ada, insert baru
             PreparedStatement insert = conn.prepareStatement("INSERT INTO keranjang (email, id_barang, jumlah) VALUES (?, ?, ?)");
             insert.setString(1, email);
             insert.setInt(2, id_barang);
@@ -44,8 +46,7 @@
         ps.close();
         conn.close();
 
-        // Redirect kembali ke halaman user.jsp atau langsung ke keranjang.jsp jika mau
-        response.sendRedirect("user.jsp"); // atau ganti dengan: keranjang.jsp
+        response.sendRedirect("keranjang.jsp");
 
     } catch (Exception e) {
         out.println("<p>Error: " + e.getMessage() + "</p>");

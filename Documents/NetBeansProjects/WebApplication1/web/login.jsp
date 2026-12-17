@@ -20,7 +20,14 @@
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+            String url  = System.getenv("DB_URL");
+String user = System.getenv("DB_USER");
+String pass = System.getenv("DB_PASS");
+if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+if (user == null) user = "root";
+if (pass == null) pass = "";
+
+Connection conn = DriverManager.getConnection(url, user, pass);
             PreparedStatement pst = conn.prepareStatement("SELECT * FROM users WHERE email = ? AND password = ?");
             pst.setString(1, email);
             pst.setString(2, password);
@@ -53,7 +60,14 @@
     if (request.getParameter("login") == null && gEmail != null && gName != null) {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+            String url  = System.getenv("DB_URL");
+String user = System.getenv("DB_USER");
+String pass = System.getenv("DB_PASS");
+if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+if (user == null) user = "root";
+if (pass == null) pass = "";
+
+Connection conn = DriverManager.getConnection(url, user, pass);
 
             PreparedStatement checkStmt = conn.prepareStatement("SELECT * FROM users WHERE email = ?");
             checkStmt.setString(1, gEmail);

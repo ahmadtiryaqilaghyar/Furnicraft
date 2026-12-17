@@ -4,6 +4,17 @@
 <%@ page import="java.io.File" %>
 <%@ page session="true" %>
 <%!
+    // Pengganti DriverManager: pakai nilai default jika environment variable kosong
+    private static class DriverManager {
+        static Connection getConnection(String url, String user, String pass) throws SQLException {
+            if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+            if (user == null) user = "root";
+            if (pass == null) pass = "";
+            return java.sql.DriverManager.getConnection(url, user, pass);
+        }
+    }
+%>
+<%!
     // Escape teks dari database agar aman ditampilkan di HTML
     private String esc(String s) {
         if (s == null) return "";
