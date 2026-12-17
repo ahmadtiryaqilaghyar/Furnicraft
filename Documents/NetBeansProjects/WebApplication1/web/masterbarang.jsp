@@ -100,7 +100,14 @@
     String nama = "";
     try {
         Class.forName("com.mysql.cj.jdbc.Driver");
-        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+        String url  = System.getenv("DB_URL");
+String user = System.getenv("DB_USER");
+String pass = System.getenv("DB_PASS");
+if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+if (user == null) user = "root";
+if (pass == null) pass = "";
+
+Connection conn = DriverManager.getConnection(url, user, pass);
         PreparedStatement pst = conn.prepareStatement("SELECT nama FROM users WHERE email = ?");
         pst.setString(1, email);
         ResultSet rs = pst.executeQuery();
@@ -642,7 +649,15 @@
                 <%
                     try {
                         Class.forName("com.mysql.cj.jdbc.Driver");
-                        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+                        String url  = System.getenv("DB_URL");
+String user = System.getenv("DB_USER");
+String pass = System.getenv("DB_PASS");
+if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+if (user == null) user = "root";
+if (pass == null) pass = "";
+
+Connection conn = DriverManager.getConnection(url, user, pass);
+
                         Map<String, String> fotoProduk = new HashMap<String, String>();
                         try {
                             Statement sp = conn.createStatement();
