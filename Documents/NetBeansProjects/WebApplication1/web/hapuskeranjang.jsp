@@ -4,7 +4,8 @@
 
     try {
         Class.forName("com.mysql.jdbc.Driver");
-        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+        Connection conn = DriverManager.getConnection(
+    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
         PreparedStatement ps = conn.prepareStatement("DELETE FROM keranjang WHERE id = ?");
         ps.setString(1, id);
         ps.executeUpdate();
