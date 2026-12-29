@@ -550,26 +550,7 @@
             <tr>
                 <td><%= no++ %></td>
                 <td class="nama"><%= esc(rs.getString("nama_penerima")) %></td>
-                <td style="text-align:left">
-                <%
-                    PreparedStatement psItem = conn.prepareStatement(
-                        "SELECT p.nama_barang, d.jumlah_beli FROM detail_transaksi d " +
-                        "JOIN produk p ON d.produk_id = p.id WHERE d.transaksi_id = ?");
-                    psItem.setInt(1, transaksiId);
-                    ResultSet rsItem = psItem.executeQuery();
-                    boolean adaItem = false;
-                    while (rsItem.next()) {
-                        adaItem = true;
-                %>
-                    <div><%= esc(rsItem.getString("nama_barang")) %> &times; <%= rsItem.getInt("jumlah_beli") %></div>
-                <%
-                    }
-                    rsItem.close();
-                    psItem.close();
-                    if (!adaItem) { out.print("-"); }
-                %>
-                </td>
-                <td class="alamat"><%= esc(rs.getString("alamat")) %></td>
+                <td class="angka">...</td>
                 <td class="angka">Rp <%= rupiah(rs.getLong("total_harga")) %></td>
                 <td><%= esc(rs.getString("metode_pembayaran")) %></td>
                 <td><span class="status <%= statusClass %>"><%= esc(currentStatus) %></span></td>
