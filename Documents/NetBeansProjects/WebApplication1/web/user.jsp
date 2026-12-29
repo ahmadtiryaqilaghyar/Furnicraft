@@ -1488,16 +1488,17 @@
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'id_barang=' + encodeURIComponent(id) + '&jumlah=' + encodeURIComponent(jml)
+                body: 'ajax=1&id_barang=' + encodeURIComponent(id) + '&jumlah=' + encodeURIComponent(jml)
             }).then(function (res) {
                 if (/\/login\.jsp/.test(res.url)) { window.location.href = 'login.jsp'; return false; }
-                return res.ok && !/tambahkeranjang\.jsp/.test(res.url);
+                if (!res.ok) { return false; }
+                return res.text().then(function (t) { return parseInt(t.trim(), 10) || 0; });
             }).catch(function () { return false; });
         }
 
         function isi() {
             var d = state.d;
-            judul.innerHTML = 'Anda telah menambahkan <b>' + state.qty + '</b> produk ke keranjang belanja Anda';
+            judul.innerHTML = 'Di keranjang Anda sekarang ada <b>' + state.qty + '</b> unit produk ini';
             document.getElementById('kpFoto').innerHTML = d.foto;
             document.getElementById('kpNama').textContent = d.nama;
             document.getElementById('kpSpec').textContent = d.spec;
@@ -1567,9 +1568,9 @@
         }
 
         function tambahLalu(d, jml, tombol) {
-            kirim(d.id, jml).then(function (ok) {
+            kirim(d.id, jml).then(function (jumlahKeranjang) {
                 if (tombol) { tombol.disabled = false; }
-                if (ok) { buka(d, jml); } else { gagal(); }
+                if (jumlahKeranjang) { buka(d, jumlahKeranjang); } else { gagal(); }
             });
         }
 
@@ -1590,9 +1591,9 @@
         function ubah(delta) {
             if (state.sibuk) return;
             state.sibuk = true;
-            kirim(state.d.id, delta).then(function (ok) {
+            kirim(state.d.id, delta).then(function (jumlahKeranjang) {
                 state.sibuk = false;
-                if (ok) { state.qty += delta; isi(); }
+                if (jumlahKeranjang) { state.qty = jumlahKeranjang; isi(); }
                 else { judul.textContent = 'Jumlah gagal diperbarui. Silakan coba lagi.'; }
             });
         }

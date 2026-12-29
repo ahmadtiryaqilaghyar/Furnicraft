@@ -512,7 +512,7 @@
             Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(
     System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
-            ps = conn.prepareStatement("SELECT * FROM transaksi WHERE email = ? ORDER BY tanggal DESC");
+            ps = conn.prepareStatement("SELECT * FROM transaksi WHERE email = ? ORDER BY tanggal DESC, id DESC");
             ps.setString(1, email);
             rs = ps.executeQuery();
     %>
@@ -521,6 +521,7 @@
             <tr>
                 <th>No</th>
                 <th>Nama Penerima</th>
+                <th>Barang</th>
                 <th>Alamat</th>
                 <th>Total Harga</th>
                 <th>Metode</th>
@@ -549,6 +550,25 @@
             <tr>
                 <td><%= no++ %></td>
                 <td class="nama"><%= esc(rs.getString("nama_penerima")) %></td>
+                <td style="text-align:left">
+                <%
+                    PreparedStatement psItem = conn.prepareStatement(
+                        "SELECT p.nama_barang, d.jumlah_beli FROM detail_transaksi d " +
+                        "JOIN produk p ON d.produk_id = p.id WHERE d.transaksi_id = ?");
+                    psItem.setInt(1, transaksiId);
+                    ResultSet rsItem = psItem.executeQuery();
+                    boolean adaItem = false;
+                    while (rsItem.next()) {
+                        adaItem = true;
+                %>
+                    <div><%= esc(rsItem.getString("nama_barang")) %> &times; <%= rsItem.getInt("jumlah_beli") %></div>
+                <%
+                    }
+                    rsItem.close();
+                    psItem.close();
+                    if (!adaItem) { out.print("-"); }
+                %>
+                </td>
                 <td class="alamat"><%= esc(rs.getString("alamat")) %></td>
                 <td class="angka">Rp <%= rupiah(rs.getLong("total_harga")) %></td>
                 <td><%= esc(rs.getString("metode_pembayaran")) %></td>
@@ -575,7 +595,7 @@
             if (no == 1) {
     %>
             <tr>
-                <td colspan="8" class="kosong">Belum ada transaksi.</td>
+                <td colspan="9" class="kosong">Belum ada transaksi.</td>
             </tr>
     <%
             }
