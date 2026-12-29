@@ -13,7 +13,14 @@
 
     try {
         Class.forName("com.mysql.jdbc.Driver");
-        conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbweb", "root", "");
+        String url  = System.getenv("DB_URL");
+String user = System.getenv("DB_USER");
+String pass = System.getenv("DB_PASS");
+if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+if (user == null) user = "root";
+if (pass == null) pass = "";
+
+    
 
         String status = "pending";
         if ("approve".equalsIgnoreCase(aksi)) {
