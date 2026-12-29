@@ -326,9 +326,22 @@
     // Jumlah produk yang dimuat setiap kali tombol "Tampilkan lebih banyak" ditekan
     private static final int PER_HALAMAN = 20;
 
+    // Stok <= angka ini diberi label "Stok terbatas"
+    private static final int BATAS_STOK = 5;
+
+    // Baca kolom "stok". Hasil null jika kolom tidak ada atau nilainya kosong.
+    private Integer bacaStok(ResultSet rs) {
+        try {
+            int n = rs.getInt("stok");
+            return rs.wasNull() ? null : Integer.valueOf(Math.max(0, n));
+        } catch (SQLException ex) {
+            return null;
+        }
+    }
+
     // HTML satu kartu produk (dipakai halaman utama dan permintaan AJAX "lebih banyak")
     private String renderKartu(ServletContext ctx, int id, String namaProduk, long harga,
-                               String ket, String gambar, boolean debug) {
+                               String ket, String gambar, Integer stok, boolean debug) {
         String src = cariGambar(ctx, gambar, namaProduk);
         StringBuilder b = new StringBuilder();
         b.append("<article class='produk-card'><div class='photo'>");
@@ -347,11 +360,24 @@
             b.append("<p class='spec'>&nbsp;</p>");
         }
         b.append("<p class='price'><span class='rp'>Rp</span>").append(rupiah(harga)).append(" <small>/ unit</small></p>");
+        boolean habis = stok != null && stok == 0;
+        int maks = stok == null ? 99 : Math.min(stok, 99);
+        String mati = habis ? " disabled" : "";
+        if (stok != null) {
+            if (habis) {
+                b.append("<p class='stok habis'>Stok habis</p>");
+            } else if (stok <= BATAS_STOK) {
+                b.append("<p class='stok terbatas'>Stok terbatas: sisa ").append(stok).append("</p>");
+            } else {
+                b.append("<p class='stok'>Stok: ").append(stok).append("</p>");
+            }
+        }
         b.append("<form method='post' action='tambahkeranjang.jsp'>")
          .append("<input type='hidden' name='id_barang' value='").append(id).append("'>")
-         .append("<input type='number' name='jumlah' value='1' min='1' max='99' aria-label='Jumlah'>")
+         .append("<input type='number' name='jumlah' value='").append(habis ? 0 : 1)
+         .append("' min='1' max='").append(maks).append("' aria-label='Jumlah'").append(mati).append(">")
          .append("<button type='submit' class='add-btn' aria-label='Tambah ").append(esc(namaProduk))
-         .append(" ke keranjang' title='Tambah ke keranjang'>")
+         .append(" ke keranjang' title='Tambah ke keranjang'").append(mati).append(">")
          .append("<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 10h18l-2 10H5z'/><path d='M8 10l3-6M16 10l-3-6'/><path d='M12 13v4M10 15h4'/></svg>")
          .append("</button></form></article>");
         return b.toString();
@@ -410,7 +436,7 @@
                 String g2 = null;
                 try { g2 = r2.getString("gambar"); } catch (SQLException ex) { g2 = null; }
                 out.print(renderKartu(application, r2.getInt("id"), r2.getString("nama_barang"),
-                        r2.getLong("harga_satuan"), r2.getString("keterangan_barang"), g2, debug));
+                        r2.getLong("harga_satuan"), r2.getString("keterangan_barang"), g2, bacaStok(r2), debug));
             }
             r2.close();
             p2.close();
@@ -792,6 +818,11 @@
         .price .rp { font-size: 11px; font-weight: 700; vertical-align: super; margin-right: 1px; }
         .price small { font-size: 12px; font-weight: 500; color: var(--muted); }
 
+        .stok { margin: -8px 0 12px; font-size: 12px; font-weight: 600; color: var(--muted); }
+        .stok.terbatas { color: #b45309; }
+        .stok.habis { color: #c0392b; }
+        .add-btn:disabled, .add-btn:disabled:hover { background: #b9c1c8; cursor: not-allowed; }
+
         .dbg { margin: 0 0 6px; font-size: 10px; color: #c0392b; word-break: break-all; }
 
         .produk-card form {
@@ -1124,7 +1155,7 @@
                     try { gambar = rs.getString("gambar"); } catch (SQLException ex) { gambar = null; }
 
                     out.print(renderKartu(application, rs.getInt("id"), rs.getString("nama_barang"),
-                            rs.getLong("harga_satuan"), rs.getString("keterangan_barang"), gambar, debug));
+                            rs.getLong("harga_satuan"), rs.getString("keterangan_barang"), gambar, bacaStok(rs), debug));
                 }
                 rs.close();
                 stmt.close();
@@ -1446,6 +1477,7 @@
                 nama: kartu.querySelector('h3').textContent,
                 spec: kartu.querySelector('.spec').textContent.replace(/\u00a0/g, ' ').trim(),
                 harga: parseInt(angka, 10) || 0,
+                maks: parseInt(kartu.querySelector('input[name="jumlah"]').max, 10),
                 foto: kartu.querySelector('.photo').innerHTML
             };
         }
@@ -1473,6 +1505,7 @@
             document.getElementById('kpQty').textContent = state.qty;
             document.getElementById('kpTotal').textContent = rp(d.harga * state.qty);
             btnMin.disabled = state.qty <= 1;
+            document.getElementById('kpPlus').disabled = state.qty >= d.maks;
         }
 
         function rekomendasi(idSekarang) {
@@ -1497,6 +1530,7 @@
                 btn.type = 'button'; btn.className = 'kp-r-add';
                 btn.setAttribute('aria-label', 'Tambah ' + d.nama + ' ke keranjang');
                 btn.innerHTML = IKON_ADD;
+                btn.disabled = d.maks === 0;
                 btn.addEventListener('click', function () { btn.disabled = true; tambahLalu(d, 1, btn); });
                 b.appendChild(hg); b.appendChild(btn);
                 el.appendChild(f); el.appendChild(h); el.appendChild(p); el.appendChild(b);
@@ -1548,7 +1582,8 @@
             var jml = parseInt(form.querySelector('[name="jumlah"]').value, 10) || 1;
             var tombol = form.querySelector('button[type="submit"]');
             if (tombol) { tombol.disabled = true; }
-            tambahLalu(ambil(kartu), Math.max(1, Math.min(jml, 99)), tombol);
+            var d = ambil(kartu);
+            tambahLalu(d, Math.max(1, Math.min(jml, d.maks)), tombol);
         });
 
         // Tombol + dan - di panel
@@ -1561,7 +1596,7 @@
                 else { judul.textContent = 'Jumlah gagal diperbarui. Silakan coba lagi.'; }
             });
         }
-        document.getElementById('kpPlus').addEventListener('click', function () { ubah(1); });
+        document.getElementById('kpPlus').addEventListener('click', function () { if (state.qty < state.d.maks) ubah(1); });
         btnMin.addEventListener('click', function () { if (state.qty > 1) ubah(-1); });
 
         document.getElementById('kpX').addEventListener('click', tutup);
