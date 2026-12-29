@@ -1,0 +1,107 @@
+<style>
+    .produk-card { cursor: pointer; }
+    .produk-card form, .produk-card form * { cursor: auto; }
+    .produk-card .add-btn { cursor: pointer; }
+
+    .modal-produk {
+        position: fixed; inset: 0; z-index: 100;
+        display: none; align-items: center; justify-content: center;
+        padding: 20px;
+        background: rgba(17, 26, 36, .6);
+    }
+    .modal-produk.buka { display: flex; }
+    .modal-box {
+        position: relative;
+        width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+        padding: 28px;
+        background: #fff; border-radius: 16px;
+    }
+    .modal-box .photo { margin: 0; border: 1px solid var(--line); border-radius: 12px; }
+    .modal-box .tutup {
+        position: absolute; top: 12px; right: 12px; z-index: 2;
+        width: 38px; height: 38px;
+        border: 0; border-radius: 50%;
+        background: var(--tint); color: var(--text);
+        font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .modal-box .tutup:hover { background: var(--line); }
+    #modalIsi h2 { margin: 8px 0 10px; font-size: 22px; font-weight: 800; text-transform: uppercase; color: var(--text); }
+    .detail-harga { margin: 0 0 12px; font-size: 28px; font-weight: 800; color: var(--ink-2); }
+    .detail-harga span { font-size: 12px; vertical-align: super; margin-right: 2px; }
+    .detail-harga small { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .detail-stok { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+    .detail-ket { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .detail-form { display: flex; gap: 10px; }
+    .detail-form input[type="number"] {
+        width: 70px; padding: 12px 4px; text-align: center;
+        border: 1px solid var(--line); border-radius: 10px;
+        font-family: inherit; font-size: 14px;
+    }
+    .detail-btn {
+        flex: 1; padding: 12px 20px;
+        border: 0; border-radius: 999px;
+        background: var(--ink-2); color: #fff;
+        font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .detail-btn:hover { background: var(--oak-deep); }
+    @media (max-width: 700px) {
+        .modal-box { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+    }
+</style>
+
+<div class="modal-produk" id="modalProduk" role="dialog" aria-modal="true" aria-labelledby="detailNama">
+    <div class="modal-box">
+        <button type="button" class="tutup" aria-label="Tutup">&times;</button>
+        <div class="photo" id="modalFoto"></div>
+        <div id="modalIsi">Memuat...</div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var modal = document.getElementById('modalProduk');
+        var isi = document.getElementById('modalIsi');
+        var foto = document.getElementById('modalFoto');
+
+        function tutup() {
+            modal.classList.remove('buka');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('click', function (e) {
+            // Tutup: tombol X atau klik area gelap
+            if (e.target === modal || e.target.closest('#modalProduk .tutup')) {
+                tutup();
+                return;
+            }
+
+            // Buka: klik kartu produk (bukan di area form jumlah / tombol keranjang)
+            var kartu = e.target.closest('.produk-card');
+            if (!kartu || e.target.closest('form')) return;
+
+            var inputId = kartu.querySelector('input[name="id_barang"]');
+            if (!inputId) return;
+
+            foto.innerHTML = kartu.querySelector('.photo').innerHTML;
+            isi.textContent = 'Memuat...';
+            modal.classList.add('buka');
+            document.body.style.overflow = 'hidden';
+
+            fetch('detailproduk.jsp?id=' + encodeURIComponent(inputId.value),
+                  { credentials: 'same-origin' })
+                .then(function (res) {
+                    if (!res.ok) { throw new Error('gagal'); }
+                    return res.text();
+                })
+                .then(function (html) { isi.innerHTML = html; })
+                .catch(function () {
+                    isi.textContent = 'Detail produk tidak dapat dimuat. Coba login ulang.';
+                });
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { tutup(); }
+        });
+    })();
+</script>
