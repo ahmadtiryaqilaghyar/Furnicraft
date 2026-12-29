@@ -48,9 +48,10 @@
             int rowsAffected = ps.executeUpdate();
             ps.close();
 
-            if (rowsAffected > 0) {
-                conn.commit(); // Commit transaksi jika berhasil
-                response.sendRedirect("update_success.jsp?pesan=Transaksi_berhasil_dibatalkan");
+if (rowsAffected > 0) {
+    conn.commit();
+    response.sendRedirect("update_success.jsp?pesan=Transaksi_berhasil_diselesaikan.");
+
             } else {
                 conn.rollback(); // Rollback jika tidak ada baris yang terpengaruh
                 response.sendRedirect("update_success.jsp?pesan=Gagal_membatalkan_transaksi._Mungkin_status_sudah_berubah_atau_tidak_valid.");

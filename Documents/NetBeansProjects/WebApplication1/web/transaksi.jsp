@@ -21,6 +21,60 @@
 %>
 
 <%
+    String aksi = request.getParameter("aksi");
+    if ("POST".equalsIgnoreCase(request.getMethod())
+            && ("approve".equals(aksi) || "decline".equals(aksi))) {
+        Connection c = null;
+        String msg = "gagal";
+        try {
+            int id = Integer.parseInt(request.getParameter("id"));
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            String url = System.getenv("DB_URL"), u = System.getenv("DB_USER"), pw = System.getenv("DB_PASS");
+            if (url == null) url = "jdbc:mysql://localhost:3306/dbweb";
+            if (u == null) u = "root";
+            if (pw == null) pw = "";
+            c = DriverManager.getConnection(url, u, pw);
+            c.setAutoCommit(false);
+
+            // Hanya transaksi 'menunggu' yang bisa diproses (mencegah stok terpotong dua kali)
+            PreparedStatement ps = c.prepareStatement(
+                "UPDATE transaksi SET status = ? WHERE id = ? AND status = 'menunggu'");
+            ps.setString(1, "approve".equals(aksi) ? "Approved" : "Declined");
+            ps.setInt(2, id);
+            boolean ok = ps.executeUpdate() == 1;
+
+            if (ok && "approve".equals(aksi)) {
+                PreparedStatement item = c.prepareStatement(
+                    "SELECT produk_id, jumlah_beli FROM detail_transaksi WHERE transaksi_id = ?");
+                item.setInt(1, id);
+                ResultSet r = item.executeQuery();
+                PreparedStatement stok = c.prepareStatement(
+                    "UPDATE produk SET stok = stok - ? WHERE id = ? AND stok >= ?");
+                boolean adaItem = false;
+                while (ok && r.next()) {
+                    adaItem = true;
+                    stok.setInt(1, r.getInt("jumlah_beli"));
+                    stok.setInt(2, r.getInt("produk_id"));
+                    stok.setInt(3, r.getInt("jumlah_beli"));
+                    ok = stok.executeUpdate() == 1;
+                }
+                ok = ok && adaItem;
+            }
+
+            if (ok) { c.commit(); msg = "sukses"; }
+            else { c.rollback(); }
+        } catch (Exception e) {
+            if (c != null) c.rollback();
+            application.log("Gagal memproses transaksi", e);
+        } finally {
+            if (c != null) c.close();
+        }
+        response.sendRedirect("transaksi.jsp?msg=" + msg);
+        return;
+    }
+%>
+
+<%
     String email = (String) session.getAttribute("email");
     String role = (String) session.getAttribute("role");
 
@@ -372,7 +426,11 @@ Connection conn = DriverManager.getConnection(url, user, pass);
                 </a>
             </div>
         </div>
-
+<% if ("sukses".equals(request.getParameter("msg"))) { %>
+    <p style="color:#5f7d69">Transaksi berhasil diproses.</p>
+<% } else if ("gagal".equals(request.getParameter("msg"))) { %>
+    <p style="color:#b8402f">Gagal: stok kurang, rincian barang tidak ada, atau status sudah berubah.</p>
+<% } %>
         <div class="table-wrap">
             <table>
                 <thead>
@@ -388,6 +446,8 @@ Connection conn = DriverManager.getConnection(url, user, pass);
                         <th class="rp">Harga Satuan</th>
                         <th class="rp">Total Harga</th>
                         <th>Tanggal</th>
+                        <th>Status</th>
+<th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -405,7 +465,7 @@ Connection conn = DriverManager.getConnection(url, user, pass);
                         Statement stmt = conn.createStatement();
                         // Mengambil seluruh kolom dari tabel transaksi
                         ResultSet rs = stmt.executeQuery(
-                            "SELECT id, no_ref, nama_penerima, alamat, category_area, harga, total_harga, tanggal, jumlah, nama_barang, dimension FROM transaksi ORDER BY id DESC"
+                            "SELECT id, no_ref, nama_penerima, alamat, category_area, harga, total_harga, tanggal, jumlah, nama_barang, dimension, status FROM transaksi ORDER BY id DESC"
                         );
 
                         boolean hasData = false;
@@ -427,6 +487,17 @@ Connection conn = DriverManager.getConnection(url, user, pass);
                         <td class="rp">Rp <%= String.format("%,d", rs.getInt("harga")) %></td>
                         <td class="rp">Rp <%= String.format("%,d", rs.getInt("total_harga")) %></td>
                         <td><%= esc(tanggalDisplay) %></td>
+                        <td><%= esc(rs.getString("status")) %></td>
+<td>
+    <% if ("menunggu".equalsIgnoreCase(rs.getString("status"))) { %>
+        <form method="post" action="transaksi.jsp" style="display:flex;gap:6px">
+            <input type="hidden" name="id" value="<%= rs.getInt("id") %>">
+            <button class="btn" type="submit" name="aksi" value="approve">Approve</button>
+            <button class="btn" type="submit" name="aksi" value="decline"
+                    onclick="return confirm('Tolak transaksi ini?')">Decline</button>
+        </form>
+    <% } else { %>-<% } %>
+</td>
                     </tr>
                 <%
                         }

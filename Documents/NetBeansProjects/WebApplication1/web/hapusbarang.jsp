@@ -1,33 +1,39 @@
 <%@ page import="java.sql.*" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
+<%@ page session="true" %>
 <%
+    // Hanya admin yang boleh menghapus barang
+    if (!"admin".equals(session.getAttribute("role"))) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+
     String id = request.getParameter("id");
+    if (id == null || id.isEmpty()) {
+        out.println("ID tidak ditemukan.");
+        return;
+    }
 
-    if (id != null && !id.isEmpty()) {
-        Connection conn = null;
-        PreparedStatement pst = null;
+    try {
+        String url  = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String pass = System.getenv("DB_PASS");
+        if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
+        if (user == null) user = "root";
+        if (pass == null) pass = "";
 
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            conn = DriverManager.getConnection(
-    System.getenv("DB_URL"), System.getenv("DB_USER"), System.getenv("DB_PASS"));
-
-            pst = conn.prepareStatement("DELETE FROM barang WHERE id = ?");
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        try (Connection conn = DriverManager.getConnection(url, user, pass);
+             PreparedStatement pst = conn.prepareStatement("DELETE FROM produk WHERE id = ?")) {
             pst.setInt(1, Integer.parseInt(id));
-            int rows = pst.executeUpdate();
 
-            if (rows > 0) {
+            if (pst.executeUpdate() > 0) {
                 response.sendRedirect("masterbarang.jsp?success=3");
             } else {
-                out.println("<p style='color:red;'>Gagal menghapus data.</p>");
+                out.println("Gagal menghapus data.");
             }
-
-            conn.close();
-        } catch (Exception e) {
-            out.println("<p style='color:red;'>Error: " + e.getMessage() + "</p>");
         }
-    } else {
-        out.println("<p style='color:red;'>ID tidak ditemukan.</p>");
+    } catch (Exception e) {
+        out.println("Error: " + e.getMessage());
     }
 %>

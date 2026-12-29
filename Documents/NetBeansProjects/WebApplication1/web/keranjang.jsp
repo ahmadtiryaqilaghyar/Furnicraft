@@ -448,10 +448,10 @@
 
                     // Data produk diambil dari tabel PRODUK (sama dengan user.jsp)
                     PreparedStatement ps = conn.prepareStatement(
-                        "SELECT k.id, p.nama_barang, p.harga_satuan AS harga, k.jumlah, " +
-                        "(p.harga_satuan * k.jumlah) AS subtotal " +
-                        "FROM keranjang k JOIN produk p ON k.id_barang = p.id " +
-                        "WHERE k.email = ? ORDER BY k.id");
+    "SELECT k.id, p.nama_barang, p.harga_satuan AS harga, k.jumlah, " +
+    "(p.harga_satuan * k.jumlah) AS subtotal " +
+    "FROM keranjang k JOIN produk p ON k.id_barang = p.id " +
+    "WHERE k.email = ? ORDER BY k.id");
                     ps.setString(1, email);
                     ResultSet rs = ps.executeQuery();
             %>
