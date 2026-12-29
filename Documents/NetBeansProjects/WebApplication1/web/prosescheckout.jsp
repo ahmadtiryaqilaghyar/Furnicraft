@@ -43,10 +43,10 @@
         List<Integer> idBarangList = new ArrayList<>();
         List<Integer> jumlahList = new ArrayList<>();
 
-        // 1. Ambil isi keranjang; total dihitung ulang dari harga di database
+                // 1. Ambil isi keranjang; total dihitung ulang dari harga di tabel produk
         PreparedStatement psKeranjang = conn.prepareStatement(
-            "SELECT b.id, b.nama_barang, b.harga, b.stok, k.jumlah " +
-            "FROM keranjang k JOIN barang b ON k.id_barang = b.id WHERE k.email = ?");
+            "SELECT p.id, p.nama_barang, p.harga_satuan, p.stok, k.jumlah " +
+            "FROM keranjang k JOIN produk p ON k.id_barang = p.id WHERE k.email = ?");
         psKeranjang.setString(1, email);
         ResultSet rs = psKeranjang.executeQuery();
 
@@ -61,7 +61,7 @@
             idBarangList.add(rs.getInt("id"));
             jumlahList.add(jumlah);
             totalJumlah += jumlah;
-            total += rs.getLong("harga") * jumlah;
+            total += rs.getLong("harga_satuan") * jumlah;
 
             if (daftarBarang.length() > 0) daftarBarang.append(", ");
             daftarBarang.append(rs.getString("nama_barang"));

@@ -20,7 +20,7 @@ if (url == null)  url  = "jdbc:mysql://localhost:3306/dbweb";
 if (user == null) user = "root";
 if (pass == null) pass = "";
 
-    
+    Class.forName("com.mysql.cj.jdbc.Driver");
 
         String status = "pending";
         if ("approve".equalsIgnoreCase(aksi)) {
