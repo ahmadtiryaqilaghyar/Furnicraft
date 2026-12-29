@@ -1269,9 +1269,307 @@
         }
     })();
 </script>
-        <%@ include file="modal_produk.jspf" %>
+ <%@ include file="modal_produk.jspf" %>
 
-</body>
-</html>
+<style>
+    :root { --kp-warna: var(--ink-2); } /* ganti ke #0058a3 untuk header biru ala IKEA */
+
+    .kp-overlay {
+        position: fixed; inset: 0; z-index: 110;
+        background: rgba(17, 26, 36, .55);
+        opacity: 0; pointer-events: none;
+        transition: opacity .25s;
+    }
+    .kp-overlay.buka { opacity: 1; pointer-events: auto; }
+
+    .kp-drawer {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 120;
+        width: min(760px, 100vw);
+        display: flex; flex-direction: column;
+        background: #fff;
+        transform: translateX(100%); visibility: hidden;
+        transition: transform .3s ease, visibility 0s .3s;
+    }
+    .kp-drawer.buka { transform: none; visibility: visible; transition: transform .3s ease, visibility 0s; }
+
+    .kp-head {
+        display: flex; align-items: center; gap: 14px;
+        padding: 28px 32px;
+        background: var(--kp-warna); color: #fff;
+    }
+    .kp-head p { margin: 0; flex: 1; font-size: 16px; line-height: 1.4; }
+    .kp-head .ic { width: 22px; height: 22px; flex: none; stroke-width: 2.4; }
+    .kp-x {
+        flex: none; width: 48px; height: 48px;
+        display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 50%;
+        background: #fff; color: var(--text); cursor: pointer;
+    }
+    .kp-x .ic { stroke-width: 2.6; }
+
+    .kp-body { flex: 1; overflow-y: auto; padding: 24px 32px 40px; }
+
+    .kp-kolom, .kp-item {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr) 132px 120px;
+        gap: 16px; align-items: center;
+    }
+    .kp-kolom { padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .kp-kolom span:nth-child(1) { grid-column: 3; text-align: center; }
+    .kp-kolom span:nth-child(2) { text-align: right; }
+    .kp-item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+    .kp-foto { width: 96px; margin: 0; aspect-ratio: 1 / 1; }
+    .kp-info { min-width: 0; }
+    .kp-info h3 { margin: 0 0 2px; font-size: 16px; font-weight: 800; text-transform: uppercase; }
+    .kp-info p { margin: 0 0 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kp-info .kp-harga { font-weight: 700; color: var(--text); font-size: 14px; }
+
+    .kp-step {
+        display: flex; align-items: center; justify-content: space-between;
+        border: 1px solid var(--line); border-radius: 999px; padding: 4px;
+    }
+    .kp-step button {
+        width: 40px; height: 40px; border: 0; border-radius: 50%;
+        background: transparent; font-size: 22px; cursor: pointer; color: var(--text);
+    }
+    .kp-step button:hover:not(:disabled) { background: var(--tint); }
+    .kp-step button:disabled { color: #b9c1c8; cursor: default; }
+    .kp-step span { font-weight: 700; min-width: 20px; text-align: center; }
+    .kp-total { text-align: right; font-size: 22px; font-weight: 800; color: var(--ink-2); }
+
+    .kp-aksi { display: flex; gap: 16px; margin: 28px 0 36px; }
+    .kp-lanjut, .kp-ke {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        padding: 15px 28px; border-radius: 999px;
+        font-family: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .kp-lanjut { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .kp-lanjut:hover { background: var(--tint); }
+    .kp-ke { flex: 1; background: var(--kp-warna); color: #fff; border: 1px solid var(--kp-warna); }
+    .kp-ke:hover { opacity: .9; }
+    .kp-aksi .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+
+    .kp-rek-judul { margin: 0 0 18px; font-size: 16px; font-weight: 800; color: var(--muted); }
+    .kp-rek { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .kp-r { display: flex; flex-direction: column; min-width: 0; }
+    .kp-r .photo { margin-bottom: 8px; }
+    .kp-r h4 { margin: 0 0 2px; font-size: 14px; font-weight: 800; text-transform: uppercase; }
+    .kp-r-spec {
+        margin: 0 0 6px; font-size: 12px; line-height: 1.4; color: var(--muted);
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .kp-r-bawah { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kp-r-bawah strong { font-size: 15px; }
+    .kp-r-add {
+        flex: none; width: 36px; height: 36px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+        border: 0; border-radius: 50%; background: var(--ink-2); color: #fff; cursor: pointer;
+    }
+    .kp-r-add:hover { background: var(--oak-deep); }
+    .kp-r-add:disabled { opacity: .5; cursor: progress; }
+    .kp-r-add .ic { width: 18px; height: 18px; }
+
+    .kp-drawer.gagal .kp-kolom, .kp-drawer.gagal .kp-item { display: none; }
+
+    @media (max-width: 640px) {
+        .kp-head, .kp-body { padding-left: 20px; padding-right: 20px; }
+        .kp-kolom { display: none; }
+        .kp-item { grid-template-columns: 72px minmax(0, 1fr) auto; }
+        .kp-foto { width: 72px; }
+        .kp-info { grid-column: 2 / 4; }
+        .kp-step { grid-column: 1 / 3; width: 132px; }
+        .kp-total { grid-column: 3; font-size: 18px; }
+        .kp-aksi { flex-direction: column; }
+        .kp-rek { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+</style>
+
+<div class="kp-overlay" id="kpOverlay"></div>
+<aside class="kp-drawer" id="kpDrawer" role="dialog" aria-modal="true" aria-labelledby="kpJudul" aria-hidden="true">
+    <div class="kp-head">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+        <p id="kpJudul"></p>
+        <button type="button" class="kp-x" id="kpX" aria-label="Tutup">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <div class="kp-body">
+        <div class="kp-kolom"><span>Jumlah</span><span>Total</span></div>
+        <div class="kp-item">
+            <div class="photo kp-foto" id="kpFoto"></div>
+            <div class="kp-info">
+                <h3 id="kpNama"></h3>
+                <p id="kpSpec"></p>
+                <p class="kp-harga" id="kpHarga"></p>
+            </div>
+            <div class="kp-step">
+                <button type="button" id="kpMin" aria-label="Kurangi">&minus;</button>
+                <span id="kpQty">1</span>
+                <button type="button" id="kpPlus" aria-label="Tambah">+</button>
+            </div>
+            <div class="kp-total" id="kpTotal"></div>
+        </div>
+        <div class="kp-aksi">
+            <button type="button" class="kp-lanjut" id="kpLanjut">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Lanjut Belanja
+            </button>
+            <a href="keranjang.jsp" class="kp-ke">Lanjut ke keranjang belanja
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+        </div>
+        <div id="kpRekWrap">
+            <h3 class="kp-rek-judul">Pelanggan yang membeli produk ini juga membeli</h3>
+            <div class="kp-rek" id="kpRek"></div>
+        </div>
+    </div>
+</aside>
+
+<script>
+    (function () {
+        var overlay = document.getElementById('kpOverlay');
+        var drawer = document.getElementById('kpDrawer');
+        var judul = document.getElementById('kpJudul');
+        var rek = document.getElementById('kpRek');
+        var rekWrap = document.getElementById('kpRekWrap');
+        var btnMin = document.getElementById('kpMin');
+        var state = { d: null, qty: 1, sibuk: false };
+        var IKON_ADD = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5z"/><path d="M8 10l3-6M16 10l-3-6"/><path d="M12 13v4M10 15h4"/></svg>';
+
+        function rp(n) { return 'Rp' + Number(n).toLocaleString('id-ID'); }
+
+        // Ambil data produk dari kartu di halaman
+        function ambil(kartu) {
+            var angka = kartu.querySelector('.price').textContent.replace(/\/\s*unit/i, '').replace(/\D/g, '');
+            return {
+                id: kartu.querySelector('input[name="id_barang"]').value,
+                nama: kartu.querySelector('h3').textContent,
+                spec: kartu.querySelector('.spec').textContent.replace(/\u00a0/g, ' ').trim(),
+                harga: parseInt(angka, 10) || 0,
+                foto: kartu.querySelector('.photo').innerHTML
+            };
+        }
+
+        // Kirim ke tambahkeranjang.jsp (jumlah negatif = mengurangi)
+        function kirim(id, jml) {
+            return fetch('tambahkeranjang.jsp', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'id_barang=' + encodeURIComponent(id) + '&jumlah=' + encodeURIComponent(jml)
+            }).then(function (res) {
+                if (/\/login\.jsp/.test(res.url)) { window.location.href = 'login.jsp'; return false; }
+                return res.ok && !/tambahkeranjang\.jsp/.test(res.url);
+            }).catch(function () { return false; });
+        }
+
+        function isi() {
+            var d = state.d;
+            judul.innerHTML = 'Anda telah menambahkan <b>' + state.qty + '</b> produk ke keranjang belanja Anda';
+            document.getElementById('kpFoto').innerHTML = d.foto;
+            document.getElementById('kpNama').textContent = d.nama;
+            document.getElementById('kpSpec').textContent = d.spec;
+            document.getElementById('kpHarga').textContent = rp(d.harga);
+            document.getElementById('kpQty').textContent = state.qty;
+            document.getElementById('kpTotal').textContent = rp(d.harga * state.qty);
+            btnMin.disabled = state.qty <= 1;
+        }
+
+        function rekomendasi(idSekarang) {
+            var semua = Array.prototype.slice.call(document.querySelectorAll('#track .produk-card')).filter(function (k) {
+                var i = k.querySelector('input[name="id_barang"]');
+                return i && i.value !== String(idSekarang);
+            });
+            for (var i = semua.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = semua[i]; semua[i] = semua[j]; semua[j] = t;
+            }
+            rek.innerHTML = '';
+            semua.slice(0, 4).forEach(function (k) {
+                var d = ambil(k);
+                var el = document.createElement('div'); el.className = 'kp-r';
+                var f = document.createElement('div'); f.className = 'photo'; f.innerHTML = d.foto;
+                var h = document.createElement('h4'); h.textContent = d.nama;
+                var p = document.createElement('p'); p.className = 'kp-r-spec'; p.textContent = d.spec;
+                var b = document.createElement('div'); b.className = 'kp-r-bawah';
+                var hg = document.createElement('strong'); hg.textContent = rp(d.harga);
+                var btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'kp-r-add';
+                btn.setAttribute('aria-label', 'Tambah ' + d.nama + ' ke keranjang');
+                btn.innerHTML = IKON_ADD;
+                btn.addEventListener('click', function () { btn.disabled = true; tambahLalu(d, 1, btn); });
+                b.appendChild(hg); b.appendChild(btn);
+                el.appendChild(f); el.appendChild(h); el.appendChild(p); el.appendChild(b);
+                rek.appendChild(el);
+            });
+            rekWrap.style.display = semua.length ? '' : 'none';
+        }
+
+        function tampil() {
+            drawer.classList.add('buka');
+            overlay.classList.add('buka');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('kpX').focus();
+        }
+        function tutup() {
+            drawer.classList.remove('buka');
+            overlay.classList.remove('buka');
+            drawer.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function buka(d, qty) {
+            state.d = d; state.qty = qty;
+            drawer.classList.remove('gagal');
+            isi();
+            rekomendasi(d.id);
+            tampil();
+        }
+        function gagal() {
+            drawer.classList.add('gagal');
+            judul.textContent = 'Produk gagal ditambahkan ke keranjang. Silakan coba lagi.';
+            tampil();
+        }
+
+        function tambahLalu(d, jml, tombol) {
+            kirim(d.id, jml).then(function (ok) {
+                if (tombol) { tombol.disabled = false; }
+                if (ok) { buka(d, jml); } else { gagal(); }
+            });
+        }
+
+        // Klik tombol keranjang di kartu produk
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            var kartu = form.closest ? form.closest('.produk-card') : null;
+            if (!kartu || !/tambahkeranjang\.jsp/.test(form.getAttribute('action') || '')) return;
+            e.preventDefault();
+            var jml = parseInt(form.querySelector('[name="jumlah"]').value, 10) || 1;
+            var tombol = form.querySelector('button[type="submit"]');
+            if (tombol) { tombol.disabled = true; }
+            tambahLalu(ambil(kartu), Math.max(1, Math.min(jml, 99)), tombol);
+        });
+
+        // Tombol + dan - di panel
+        function ubah(delta) {
+            if (state.sibuk) return;
+            state.sibuk = true;
+            kirim(state.d.id, delta).then(function (ok) {
+                state.sibuk = false;
+                if (ok) { state.qty += delta; isi(); }
+                else { judul.textContent = 'Jumlah gagal diperbarui. Silakan coba lagi.'; }
+            });
+        }
+        document.getElementById('kpPlus').addEventListener('click', function () { ubah(1); });
+        btnMin.addEventListener('click', function () { if (state.qty > 1) ubah(-1); });
+
+        document.getElementById('kpX').addEventListener('click', tutup);
+        document.getElementById('kpLanjut').addEventListener('click', tutup);
+        overlay.addEventListener('click', tutup);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
+    })();
+</script>
+
 </body>
 </html>
